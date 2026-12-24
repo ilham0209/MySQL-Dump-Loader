@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL Dump Loader</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>MySQL Dump Loader</h1>
+  <div id="schema-badge" class="badge hidden"></div>
+  <div id="conn-pill" class="pill">Not connected</div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <!-- 1 Connect -->
+  <section class="card" id="s-connect">
+    <h2><span class="n">1</span>Connect</h2>
+    <p class="muted" id="conn-info">Reading settings ...</p>
+    <button id="btn-connect" class="btn primary">Connect and list schemas</button>
+  </section>
+
+  <!-- 2 Schema -->
+  <section class="card locked" id="s-schema">
+    <h2><span class="n">2</span>Choose the schema to load into</h2>
+    <select id="schema-select" class="select" disabled></select>
+    <div id="schema-note" class="note"></div>
+  </section>
+
+  <!-- 3 Files -->
+  <section class="card" id="s-files">
+    <h2><span class="n">3</span>Drop the 5 monthly files</h2>
+    <div id="dropzone" class="dropzone" tabindex="0">
+      <strong>Drag and drop the files here</strong>
+      <span>or click to choose. <code>.sql</code> or <code>.gz</code>, no need to extract. The table is read from inside each file, not from its name.</span>
+      <input id="file-input" type="file" multiple hidden>
+    </div>
+    <div id="uploads"></div>
+    <div id="slots" class="slots"></div>
+  </section>
+
+  <!-- 4 Review -->
+  <section class="card locked" id="s-review">
+    <h2><span class="n">4</span>Review</h2>
+    <div id="review-body" class="muted">Choose a schema and drop all 5 files.</div>
+    <div id="warnings"></div>
+    <div class="actions">
+      <button id="btn-start" class="btn primary" disabled>Start load ...</button>
+    </div>
+  </section>
+
+  <!-- 5 Run -->
+  <section class="card hidden" id="s-run">
+    <h2><span class="n">5</span>Run</h2>
+    <div id="run-status" class="runstatus"></div>
+    <div class="actions">
+      <button id="btn-stop" class="btn danger hidden">Stop after current batch</button>
+      <button id="btn-resume" class="btn primary hidden">Resume ...</button>
+      <button id="btn-new" class="btn hidden">New month (clear files)</button>
+    </div>
+    <div class="tracker-wrap"><table id="tracker" class="tracker"></table></div>
+    <div id="progress" class="progress hidden">
+      <div class="progress-text" id="progress-text"></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+    </div>
+    <div id="counts" class="counts"></div>
+    <h3>Action Output</h3>
+    <div class="grid-wrap" id="grid-wrap">
+      <table class="grid">
+        <thead><tr><th>#</th><th></th><th>Time</th><th>Action</th><th>Message</th><th>Duration</th></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+    </div>
+    <div id="summary"></div>
+    <p class="muted small" id="log-path"></p>
+  </section>
+</main>
+
+<dialog id="confirm"></dialog>
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
